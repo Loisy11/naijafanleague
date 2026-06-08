@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A0F0D;
+  --foreground: #F0F4F1;
+  --primary: #00A651;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1A2E22;
+  --secondary-foreground: #A8C4B0;
+  --accent: #FFD700;
+  --accent-foreground: #0A0F0D;
+  --muted: #1E2D24;
+  --muted-foreground: #6B8C76;
+  --card: #111A15;
+  --card-foreground: #F0F4F1;
+  --border: #1E3028;
+  --input: #1A2E22;
+  --ring: #00A651;
+  --radius: 0.75rem;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-display: var(--font-barlow-condensed), sans-serif;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --warning: #F59E0B;
+  --success: #10B981;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-hero-xl {
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+
+  .text-hero-lg {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  .text-hero-md {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #007A3D 0%, #00A651 50%, #00C860 100%);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, #B8960C 0%, #FFD700 50%, #FFE84D 100%);
+  }
+
+  .gradient-hero {
+    background: radial-gradient(ellipse at 60% 0%, rgba(0, 166, 81, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(255, 215, 0, 0.06) 0%, transparent 50%),
+                #0A0F0D;
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px var(--border), 0 4px 24px rgba(0, 166, 81, 0.08);
+  }
+
+  .card-glow-gold {
+    box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.3), 0 4px 24px rgba(255, 215, 0, 0.12);
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, var(--muted) 25%, var(--secondary) 50%, var(--muted) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .blob-primary {
+    background: radial-gradient(circle, rgba(0,166,81,0.15) 0%, transparent 70%);
+    filter: blur(60px);
+  }
+
+  .blob-gold {
+    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+    filter: blur(80px);
+  }
+
+  .prediction-input {
+    width: 3.5rem;
+    height: 3.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--input);
+    border: 2px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--foreground);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .prediction-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.2);
+  }
+
+  .country-card {
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  }
+
+  .country-card:hover:not(.taken) {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 4px 16px rgba(0, 166, 81, 0.2);
+  }
+
+  .country-card.selected {
+    border-color: var(--primary);
+    background: rgba(0, 166, 81, 0.12);
+    box-shadow: 0 0 0 2px var(--primary), 0 4px 16px rgba(0, 166, 81, 0.25);
+  }
+
+  .country-card.taken {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .rank-badge-1 {
+    background: linear-gradient(135deg, #B8960C, #FFD700);
+    color: #0A0F0D;
+  }
+
+  .rank-badge-2 {
+    background: linear-gradient(135deg, #8A8A8A, #C0C0C0);
+    color: #0A0F0D;
+  }
+
+  .rank-badge-3 {
+    background: linear-gradient(135deg, #7A4A1E, #CD7F32);
+    color: #FFFFFF;
+  }
+
+  .match-card-locked {
+    opacity: 0.6;
+    border-color: rgba(255,255,255,0.05);
+  }
+
+  .share-card-preview {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #0D1F14 0%, #0A0F0D 40%, #071209 100%);
+    border: 1px solid rgba(0, 166, 81, 0.3);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .double-pts-badge {
+    background: linear-gradient(90deg, #B8960C, #FFD700);
+    color: #0A0F0D;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.125rem 0.4rem;
+    border-radius: 9999px;
+  }
+
+  /* Virtualized leaderboard container — GPU-composited scroll */
+  .leaderboard-virtual-scroll {
+    overflow-y: auto;
+    will-change: transform;
+    -webkit-overflow-scrolling: touch;
+    contain: strict;
+  }
+
+  /* Flag emoji — force text rendering, no image fallback */
+  .flag-emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-style: normal;
+    font-variant: normal;
+    line-height: 1;
+    text-rendering: optimizeSpeed;
+  }
+
+  /* Lazy-load image fade-in */
+  .img-lazy-fade {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .img-lazy-fade.loaded {
+    opacity: 1;
+  }
+
+  /* Content-visibility for off-screen leaderboard rows */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 64px;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 166, 81, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 166, 81, 0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
